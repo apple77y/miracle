@@ -42,7 +42,7 @@ Next.js App Router 기반이며, 정적 배포(`output: 'export'`)를 사용합�
 | `next` | `16.4.6` |
 | `react` | `19.1.0` |
 | `typescript` | `5.8.3` |
-| `tailwindcss` | `4.1.11` |
+| `tailwindcss` | `4.3.5` |
 | `react-intl` | `7.1.11` |
 | `jest` | `30.2.0` |
 | `@testing-library/react` | `16.3.0` |

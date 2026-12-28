@@ -44,7 +44,7 @@ Next.js App Router 기반이며, 정적 배포(`output: 'export'`)를 사용합�
 | `typescript` | `5.8.3` |
 | `tailwindcss` | `4.3.5` |
 | `react-intl` | `7.1.11` |
-| `jest` | `30.2.0` |
+| `jest` | `30.5.2` |
 | `@testing-library/react` | `16.3.0` |
 | `@vercel/analytics` | `1.6.1` |
 | `@vercel/speed-insights` | `1.3.1` |

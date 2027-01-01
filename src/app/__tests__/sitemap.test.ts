@@ -17,8 +17,8 @@ describe('sitemap', () => {
     expect(result).toHaveLength(3)
     expect(result.map((entry) => entry.url)).toEqual([
       'https://miracle-flower.vercel.app',
-      'https://miracle-flower.vercel.app/guide',
-      'https://miracle-flower.vercel.app/occasion',
+      'https://miracle-flower.vercel.app/guide/',
+      'https://miracle-flower.vercel.app/occasion/',
     ])
     expect(result[0].priority).toBe(1)
     expect(result[1].changeFrequency).toBe('monthly')

@@ -14,13 +14,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/guide`,
+      url: `${baseUrl}/guide/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
-      url: `${baseUrl}/occasion`,
+      url: `${baseUrl}/occasion/`,
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.8,

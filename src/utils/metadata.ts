@@ -1,17 +1,60 @@
 import type { Metadata, Viewport } from "next";
 
 type Locale = 'ko' | 'en';
+export type Page = 'home' | 'guide' | 'occasion';
 
-export const getMetadata = (locale: Locale = 'ko'): Metadata => {
+const siteUrl = 'https://miracle-flower.vercel.app';
+
+const pagePaths: Record<Page, string> = {
+  home: '',
+  guide: '/guide/',
+  occasion: '/occasion/',
+};
+
+const pageTexts: Record<Page, Record<Locale, { title: string; description: string }>> = {
+  home: {
+    ko: {
+      title: "Miracle Flower - 미라클 플라워 | 성남 분당 꽃집",
+      description: "성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다. 꽃다발, 화분, 이벤트 장식 등 다양한 서비스를 제공합니다.",
+    },
+    en: {
+      title: "Miracle Flower | Premium Flower Shop in Bundang, Seongnam",
+      description: "Miracle Flower is located in Bundang-gu, Seongnam-si. We create special moments with fresh and beautiful flowers. We provide various services including bouquets, plants, and event decorations.",
+    },
+  },
+  guide: {
+    ko: {
+      title: "꽃 관리 가이드 | 미라클 플라워 분당 꽃집",
+      description: "꽃다발과 화분 관리법, 계절별·꽃 종류별 관리 팁을 분당 꽃집 미라클 플라워가 알려드립니다.",
+    },
+    en: {
+      title: "Flower Care Guide | Miracle Flower, Bundang",
+      description: "Bouquet and potted plant care, plus seasonal and flower-by-flower tips from Miracle Flower, a flower shop in Bundang.",
+    },
+  },
+  occasion: {
+    ko: {
+      title: "이벤트·기념일 꽃 추천 | 미라클 플라워 분당 꽃집",
+      description: "생일, 기념일, 졸업, 결혼, 개업, 추모까지 상황에 어울리는 꽃과 색상을 분당 꽃집 미라클 플라워가 추천합니다.",
+    },
+    en: {
+      title: "Flowers by Occasion | Miracle Flower, Bundang",
+      description: "Flower and color recommendations for birthdays, anniversaries, graduations, weddings, business events and memorials from Miracle Flower in Bundang.",
+    },
+  },
+};
+
+export const getPageFromPath = (pathname: string | null): Page => {
+  const path = pathname?.replace(/\/+$/, '');
+  if (path === '/guide') return 'guide';
+  if (path === '/occasion') return 'occasion';
+  return 'home';
+};
+
+export const getMetadata = (locale: Locale = 'ko', page: Page = 'home'): Metadata => {
   const isKorean = locale === 'ko';
-  
-  const title = isKorean 
-    ? "Miracle Flower - 미라클 플라워 | 성남 분당 꽃집"
-    : "Miracle Flower | Premium Flower Shop in Bundang, Seongnam";
-    
-  const description = isKorean
-    ? "성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다. 꽃다발, 화분, 이벤트 장식 등 다양한 서비스를 제공합니다."
-    : "Miracle Flower is located in Bundang-gu, Seongnam-si. We create special moments with fresh and beautiful flowers. We provide various services including bouquets, plants, and event decorations.";
+  const { title, description } = pageTexts[page][locale];
+  const url = `${siteUrl}${pagePaths[page]}`;
 
   const keywords = isKorean 
     ? [
@@ -32,7 +75,7 @@ export const getMetadata = (locale: Locale = 'ko'): Metadata => {
     : "Beautiful seasonal bouquet from Miracle Flower";
 
   return {
-    metadataBase: new URL('https://miracle-flower.vercel.app'),
+    metadataBase: new URL(siteUrl),
     title,
     description,
     keywords,
@@ -47,7 +90,7 @@ export const getMetadata = (locale: Locale = 'ko'): Metadata => {
     openGraph: {
       title,
       description,
-      url: "https://miracle-flower.vercel.app",
+      url,
       siteName: "Miracle Flower",
       locale: isKorean ? "ko_KR" : "en_US",
       type: "website",
@@ -88,11 +131,11 @@ export const getMetadata = (locale: Locale = 'ko'): Metadata => {
       "msapplication-TileColor": "#ffffff",
     },
     alternates: {
-      canonical: "https://miracle-flower.vercel.app",
+      canonical: url,
       languages: {
-        'ko': 'https://miracle-flower.vercel.app',
-        'en': 'https://miracle-flower.vercel.app',
-        'x-default': 'https://miracle-flower.vercel.app'
+        'ko': url,
+        'en': url,
+        'x-default': url
       }
     },
     icons: {

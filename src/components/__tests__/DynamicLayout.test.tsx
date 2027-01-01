@@ -106,7 +106,7 @@ describe('DynamicLayout', () => {
 
     await waitFor(() => {
       const liveMeta = document.querySelector('meta[name="description"]')
-      expect(liveMeta?.getAttribute('content')).toBe('성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다.')
+      expect(liveMeta?.getAttribute('content')).toBe('성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다. 꽃다발, 화분, 이벤트 장식 등 다양한 서비스를 제공합니다.')
     }, { timeout: 500 })
   })
 
@@ -117,7 +117,7 @@ describe('DynamicLayout', () => {
 
     await waitFor(() => {
       const liveMeta = document.querySelector('meta[name="description"]')
-      expect(liveMeta?.getAttribute('content')).toBe('Miracle Flower is located in Bundang-gu, Seongnam-si. We create special moments with fresh and beautiful flowers.')
+      expect(liveMeta?.getAttribute('content')).toBe('Miracle Flower is located in Bundang-gu, Seongnam-si. We create special moments with fresh and beautiful flowers. We provide various services including bouquets, plants, and event decorations.')
     }, { timeout: 200 })
   })
 
@@ -149,7 +149,7 @@ describe('DynamicLayout', () => {
 
     await waitFor(() => {
       const liveMeta = document.querySelector('meta[property="og:description"]')
-      expect(liveMeta?.getAttribute('content')).toBe('성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다.')
+      expect(liveMeta?.getAttribute('content')).toBe('성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다. 꽃다발, 화분, 이벤트 장식 등 다양한 서비스를 제공합니다.')
     }, { timeout: 500 })
   })
 

@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useI18n } from './I18nProvider';
-import { getJsonLd } from '../utils/metadata';
+import { getJsonLd, getMetadata, getPageFromPath } from '../utils/metadata';
 
 interface DynamicLayoutProps {
   children: React.ReactNode;
@@ -10,21 +11,19 @@ interface DynamicLayoutProps {
 
 export default function DynamicLayout({ children }: DynamicLayoutProps) {
   const { locale } = useI18n();
+  const pathname = usePathname();
 
   useEffect(() => {
     const updateDOM = () => {
       try {
         // Update page title
         const isKorean = locale === 'ko';
-        const title = isKorean 
-          ? "Miracle Flower - 미라클 플라워 | 성남 분당 꽃집"
-          : "Miracle Flower | Premium Flower Shop in Bundang, Seongnam";
+        const metadata = getMetadata(locale, getPageFromPath(pathname));
+        const title = String(metadata.title);
         document.title = title;
 
         // Update meta description
-        const description = isKorean
-          ? "성남시 분당구에 위치한 미라클 플라워입니다. 신선하고 아름다운 꽃으로 특별한 순간을 만들어드립니다."
-          : "Miracle Flower is located in Bundang-gu, Seongnam-si. We create special moments with fresh and beautiful flowers.";
+        const description = String(metadata.description);
         
         let metaDescription = document.querySelector('meta[name="description"]') as HTMLMetaElement | null;
         if (!metaDescription) {
@@ -102,7 +101,7 @@ export default function DynamicLayout({ children }: DynamicLayoutProps) {
     return () => {
       cancelAnimationFrame(rafId);
     };
-  }, [locale]);
+  }, [locale, pathname]);
 
   return <>{children}</>;
 }
